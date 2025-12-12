@@ -1,0 +1,31 @@
+name: pizza_panic
+description: A prototype pizza delivery tracking app - demo project
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=2.18.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.0.0
+  path_provider: ^2.0.0
+  transparent_image: ^2.0.1
+  uuid: ^3.0.0
+  shared_preferences: ^2.0.0
+  animated_confirm_dialog: ^1.0.2
+  audioplayers: ^5.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pizzas.json
+    - assets/users.json
+    - assets/images/
+    - assets/images/bg.png
+    - assets/successed-295058.mp3
