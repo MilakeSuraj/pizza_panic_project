@@ -19,11 +19,11 @@ class CustomBackButton extends StatelessWidget {
             color: Colors.orange,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Colors.white, width: 1),
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Colors.black26,
                 blurRadius: 8,
-                offset: const Offset(0, 4),
+                offset: Offset(0, 4),
               ),
             ],
           ),

@@ -84,63 +84,127 @@ pizza_panic_project/
 └── pubspec.yaml             # Flutter dependencies and configuration
 ```
 
-## Getting Started
+## Architecture and Design Decisions
 
-### Prerequisites
+### Overall Architecture
 
-- Flutter SDK (>=2.18.0 <3.0.0)
-- Dart SDK
-- Android Studio or VS Code with Flutter extensions
-- Android/iOS emulator or physical device
+The app follows a **Model-View-Provider (MVP-like)** pattern using Flutter with Riverpod for state management:
 
-### Installation
+- **Models**: Pure data classes for Pizza, Order, User, and AuthMode.
+- **Providers**: Riverpod StateNotifierProviders for managing app state (auth, orders, theme).
+- **Views**: Stateless/Stateful widgets organized by feature (screens/auth, screens/home, etc.).
 
-1. Clone the repository:
+### Key Design Decisions
 
-```bash
-git clone https://github.com/MilakeSuraj/pizza_panic_project.git
-cd pizza_panic_project
-```
+1. **State Management with Riverpod**:
 
-2. Install dependencies:
+   - Chosen for its simplicity and compile-time safety over Provider or Bloc.
+   - Allows easy testing and separation of business logic.
 
-```bash
-flutter pub get
-```
+2. **Drag-and-Drop Order Management**:
 
-3. Run the app:
+   - Implemented using Flutter's Draggable and DragTarget widgets.
+   - Provides intuitive UX for status updates without buttons.
+   - Includes auto-swipe animation for better feedback.
 
-```bash
-flutter run
-```
+3. **Theme Support (Light/Dark Mode)**:
 
-## Dependencies
+   - Dynamic theme switching with persistence.
+   - Colors defined as functions of brightness for consistency.
+   - Uses Material 3 color schemes.
 
-- **flutter_riverpod**: State management
-- **audioplayers**: Audio playback for notifications
-- **shared_preferences**: Local data persistence
-- **path_provider**: File system access
-- **transparent_image**: Image loading
-- **uuid**: Unique ID generation
-- **animated_confirm_dialog**: Animated dialogs
-- **device_preview**: Device preview for testing
+4. **Audio Feedback**:
 
-## State Management
+   - Audioplayers for success sounds on order placement.
+   - Enhances user experience without being intrusive.
 
-The app uses Riverpod for state management with the following providers:
+5. **File-Based Data Persistence**:
 
-- `authProvider`: User authentication state
-- `ordersProvider`: Order management and tracking
+   - Uses JSON files for demo data and shared preferences for user sessions.
+   - Simple and doesn't require a backend for demo purposes.
 
-## Data Models
+6. **Responsive Design**:
+   - Uses MediaQuery and flexible layouts.
+   - Supports different screen sizes with adaptive UI.
 
-- `Pizza`: Pizza menu items
-- `Order`: Customer orders with status tracking
-- `User`: User authentication data
+### Folder Structure Rationale
 
-## Demo Data
+- `constants/`: Centralized app constants for maintainability.
+- `models/`: Data models separate from UI logic.
+- `providers/`: State management isolated from widgets.
+- `screens/`: Feature-based organization for scalability.
+- `utils/`: Shared utilities like themes and helpers.
+- `widgets/`: Reusable components to reduce code duplication.
 
-The app includes sample data:
+## Time Spent
 
-- **Pizzas**: Predefined menu items in `assets/pizzas.json`
-- **Users**: Demo user accounts in `assets/users.json`
+### Development Timeline
+
+- **Planning and Design**: 1 hour
+
+  - Wireframing UI/UX
+  - Defining data models and state management approach
+
+- **Core Implementation**: 3 hours
+
+  - Authentication system
+  - Pizza menu and ordering
+  - Basic order tracking
+
+- **Advanced Features**: 2 hours
+
+  - Drag-and-drop functionality
+  - Animations and audio feedback
+  - Theme support
+
+- **Testing and Polish**: 1 hour
+  - Bug fixes
+  - UI refinements
+  - Performance optimization
+
+**Total Development Time**: 7 hours
+
+### Breakdown by Feature
+
+- Authentication: ~1 hour
+- Pizza Menu/Details: ~1 hour
+- Order Management: ~2 hours
+- Drag-and-Drop: ~1 hour
+- Theme System: ~0.5 hours
+- UI/UX Polish: ~1 hour
+- Testing: ~0.5 hours
+
+## Trade-offs Made
+
+### Technical Trade-offs
+
+1. **State Management Choice**:
+
+   - **Riverpod over Bloc**: Simpler for this scale, but less structured for very large apps.
+   - **Trade-off**: Easier development vs. potentially less scalable for enterprise-level apps.
+
+2. **Data Persistence**:
+
+   - **File-based over Database**: Simple and no dependencies, but not suitable for production with many users.
+   - **Trade-off**: Quick development vs. scalability and data integrity.
+
+3. **Drag-and-Drop Implementation**:
+   - **Custom Flutter widgets over Libraries**: Full control and customization, but more complex to implement.
+   - **Trade-off**: Better UX control vs. development time.
+
+### UX Trade-offs
+
+1. **Staff-Focused Design**:
+
+   - **Internal tool over Customer app**: Streamlined for operations, but less polished for end-users.
+   - **Trade-off**: Efficiency for staff vs. broader appeal.
+
+2. **Animation vs. Performance**:
+   - **Rich animations**: Engaging UX, but potential performance impact on low-end devices.
+   - **Trade-off**: User experience vs. device compatibility.
+
+### Development Trade-offs
+
+1. **Material 3 Adoption**:
+   - **Modern design**: Fresh look, but requires careful theming for consistency.
+   - **Trade-off**: Modern aesthetics vs. design system complexity.

@@ -1,10 +1,12 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 
 import '../../../constants/index.dart';
 
-Widget buildWeeklyChart() {
+Widget buildWeeklyChart(Brightness brightness) {
   final weeklyData = [18, 28, 20, 18, 22, 25, 20];
-  final maxValue = 30.0;
+  const maxValue = 30.0;
 
   return Column(
     children: [
@@ -31,37 +33,37 @@ Widget buildWeeklyChart() {
         }),
       ),
       const SizedBox(height: AppConstants.paddingSmall),
-      const Row(
+      Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Text('Mon',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Tue',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Wed',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Thu',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Fri',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Sat',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
           Text('Sun',
               style: TextStyle(
                   fontSize: AppConstants.fontSmall,
-                  color: AppColors.textSecondary)),
+                  color: AppColors.textSecondary(brightness))),
         ],
       ),
     ],

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 
 import '../../../constants/index.dart';
@@ -7,13 +9,14 @@ Widget cardWidget({
   required Color iconColor,
   required String title,
   required String subtitle,
+  required Brightness brightness,
 }) {
   return Container(
     padding: const EdgeInsets.all(AppConstants.paddingMedium),
     decoration: BoxDecoration(
-      color: AppColors.backgroundColor,
+      color: AppColors.surfaceColor(brightness),
       borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-      border: Border.all(color: AppColors.cardBorder),
+      border: Border.all(color: AppColors.cardBorder(brightness)),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,17 +32,17 @@ Widget cardWidget({
         const SizedBox(height: AppConstants.paddingMedium),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary),
+              color: AppColors.textPrimary(brightness)),
         ),
         const SizedBox(height: AppConstants.paddingSmall),
         Text(
           subtitle,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: AppConstants.fontSmall,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondary(brightness),
               fontWeight: FontWeight.w500),
         ),
       ],

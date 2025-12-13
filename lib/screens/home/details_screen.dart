@@ -1,4 +1,4 @@
-// ignore_for_file: deprecated_member_use
+// ignore_for_file: deprecated_member_use, non_constant_identifier_names
 
 import 'dart:async';
 
@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../constants/index.dart';
 import '../../models/order.dart';
 import '../../models/pizza.dart';
 import '../../models/user.dart';
@@ -91,11 +92,11 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
     final imgName = widget.pizza.image.split('.').first;
     final base = imgName.endsWith('_1')
         ? imgName.substring(0, imgName.length - 2)
         : imgName;
-    print("object base: $base");
 
     final imgs = [
       'assets/images/${base}_1.png',
@@ -137,10 +138,10 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen>
                     margin: const EdgeInsets.symmetric(horizontal: 16),
                     transform: Matrix4.translationValues(0, -40, 0),
                     decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.surfaceColor(brightness),
                         borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          const BoxShadow(color: Colors.black12, blurRadius: 8)
+                        boxShadow: const [
+                          BoxShadow(color: Colors.black12, blurRadius: 8)
                         ]),
                     padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
                     child: Column(
@@ -259,11 +260,11 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen>
                           height: 64,
                           color: Colors.grey,
                           padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Row(
+                          child: const Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                const SizedBox(width: 12),
-                                const Padding(
+                                SizedBox(width: 12),
+                                Padding(
                                   padding: EdgeInsets.only(right: 8.0),
                                   child: Text(
                                     'Swipe to order',
@@ -388,9 +389,8 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen>
                                 try {
                                   await player.play(
                                       AssetSource('successed-295058.mp3'));
-                                } catch (e) {
-                                  print('Audio play error: $e');
-                                }
+                                  // ignore: empty_catches
+                                } catch (e) {}
 
                                 // Show animated success popup (replacing the old AlertDialog)
                                 _showSuccessPopup();
@@ -422,9 +422,9 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen>
                                 ],
                               ),
                               alignment: Alignment.center,
-                              child: Row(
+                              child: const Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
+                                children: [
                                   Text(
                                     'Order Now',
                                     style: TextStyle(

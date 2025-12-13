@@ -66,7 +66,7 @@ Widget buildOrderCard(
       },
       child: Card(
         elevation: 3,
-        color: AppColors.surfaceColor,
+        color: AppColors.surfaceColor(Theme.of(context).brightness),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
         ),
@@ -83,7 +83,7 @@ Widget buildOrderCard(
                   border: Border.all(color: Colors.orange, width: 2),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),
@@ -106,7 +106,7 @@ Widget buildOrderCard(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // 🔶 TOP ROW
-                    Container(
+                    SizedBox(
                       height: 30,
                       child: Row(
                         children: [
@@ -189,9 +189,10 @@ Widget buildOrderCard(
                             order.address,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: AppConstants.fontLarge,
-                                color: AppColors.textSecondary),
+                                color: AppColors.textSecondary(
+                                    Theme.of(context).brightness)),
                           ),
                         ),
                         Padding(

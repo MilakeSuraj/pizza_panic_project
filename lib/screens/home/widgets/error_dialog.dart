@@ -72,7 +72,7 @@ class _ErrorDialogState extends State<ErrorDialog>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.error,
                       color: Colors.red,
                       size: 92,

@@ -1,11 +1,10 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/index.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/order_provider.dart';
+import '../../providers/theme_provider.dart';
 import 'widgets/index.dart';
 
 class ProfileWidget extends ConsumerWidget {
@@ -23,6 +22,7 @@ class ProfileWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final allOrders = ref.watch(ordersProvider);
     final user = ref.watch(authProvider);
+    final brightness = Theme.of(context).brightness;
 
     // Filter orders by user email
     final userOrders =
@@ -38,7 +38,7 @@ class ProfileWidget extends ConsumerWidget {
         0, (sum, order) => sum + (order.pizza.price * order.quantity));
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: AppColors.backgroundColor(brightness),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -53,33 +53,58 @@ class ProfileWidget extends ConsumerWidget {
                       onSelected: (value) {
                         if (value == 'logout') {
                           onLogout();
+                        } else if (value == 'toggle_theme') {
+                          ref.read(themeProvider.notifier).toggleTheme();
                         }
                       },
                       itemBuilder: (BuildContext context) => [
                         PopupMenuItem(
+                          value: 'toggle_theme',
+                          child: Row(
+                            children: [
+                              Icon(
+                                Theme.of(context).brightness == Brightness.light
+                                    ? Icons.dark_mode
+                                    : Icons.light_mode,
+                                color: AppColors.primaryOrange,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                AppStrings.toggleTheme,
+                                style: TextStyle(
+                                  color: Theme.of(context).brightness ==
+                                          Brightness.light
+                                      ? AppColors.textPrimaryLight
+                                      : AppColors.textPrimaryDark,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const PopupMenuItem(
                           value: 'logout',
                           child: Row(
                             children: [
-                              const Icon(Icons.logout,
+                              Icon(Icons.logout,
                                   color: AppColors.error, size: 18),
-                              const SizedBox(width: 8),
+                              SizedBox(width: 8),
                               Text(AppStrings.logout,
-                                  style:
-                                      const TextStyle(color: AppColors.error)),
+                                  style: TextStyle(color: AppColors.error)),
                             ],
                           ),
                         ),
                       ],
                       child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.backgroundColor,
+                          color: AppColors.surfaceColor(brightness),
                           borderRadius:
                               BorderRadius.circular(AppConstants.radiusMedium),
                         ),
                         padding:
                             const EdgeInsets.all(AppConstants.paddingSmall),
-                        child: const Icon(Icons.settings,
-                            size: 20, color: AppColors.textPrimary),
+                        child: Icon(Icons.settings,
+                            size: 20, color: AppColors.textPrimary(brightness)),
                       ),
                     ),
                   ],
@@ -95,7 +120,7 @@ class ProfileWidget extends ConsumerWidget {
                     // Profile picture
                     CircleAvatar(
                       radius: 45,
-                      backgroundColor: AppColors.backgroundColor,
+                      backgroundColor: AppColors.surfaceColor(brightness),
                       child: const Icon(Icons.person,
                           size: 50, color: AppColors.primaryOrange),
                     ),
@@ -104,16 +129,17 @@ class ProfileWidget extends ConsumerWidget {
                     // Name and email
                     Text(
                       name,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: AppConstants.fontXLarge,
-                          fontWeight: FontWeight.bold),
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary(brightness)),
                     ),
                     const SizedBox(height: AppConstants.paddingSmall),
                     Text(
                       email,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: AppConstants.fontSmall,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondary(brightness),
                           fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: AppConstants.paddingMedium),
@@ -130,9 +156,12 @@ class ProfileWidget extends ConsumerWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    statItem('$totalOrders', AppStrings.totalOrders),
-                    statItem('$completedOrders', AppStrings.completed),
-                    statItem('$inProgressOrders', AppStrings.inProgress),
+                    statItem(
+                        '$totalOrders', AppStrings.totalOrders, brightness),
+                    statItem(
+                        '$completedOrders', AppStrings.completed, brightness),
+                    statItem(
+                        '$inProgressOrders', AppStrings.inProgress, brightness),
                   ],
                 ),
               ),
@@ -153,6 +182,7 @@ class ProfileWidget extends ConsumerWidget {
                             iconColor: AppColors.warning,
                             title: '4.5',
                             subtitle: AppStrings.userRating,
+                            brightness: brightness,
                           ),
                         ),
                         const SizedBox(width: AppConstants.paddingSmall),
@@ -162,6 +192,7 @@ class ProfileWidget extends ConsumerWidget {
                             iconColor: AppColors.error,
                             title: '12',
                             subtitle: AppStrings.favorites,
+                            brightness: brightness,
                           ),
                         ),
                       ],
@@ -175,6 +206,7 @@ class ProfileWidget extends ConsumerWidget {
                             iconColor: AppColors.primaryOrange,
                             title: '\$${totalSpent.toStringAsFixed(2)}',
                             subtitle: AppStrings.totalSpent,
+                            brightness: brightness,
                           ),
                         ),
                         const SizedBox(width: AppConstants.paddingSmall),
@@ -184,6 +216,7 @@ class ProfileWidget extends ConsumerWidget {
                             iconColor: AppColors.warning,
                             title: '95',
                             subtitle: AppStrings.loyaltyPoints,
+                            brightness: brightness,
                           ),
                         ),
                       ],
@@ -203,16 +236,16 @@ class ProfileWidget extends ConsumerWidget {
                   children: [
                     Text(
                       AppStrings.weeklyOrders,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: AppConstants.fontBase,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary),
+                          color: AppColors.textPrimary(brightness)),
                     ),
                     const SizedBox(height: AppConstants.paddingSmall),
                     Container(
                       padding: const EdgeInsets.all(AppConstants.paddingMedium),
                       decoration: BoxDecoration(
-                        color: AppColors.backgroundColor,
+                        color: AppColors.surfaceColor(brightness),
                         borderRadius:
                             BorderRadius.circular(AppConstants.radiusMedium),
                       ),
@@ -233,7 +266,7 @@ class ProfileWidget extends ConsumerWidget {
                             ],
                           ),
                           const SizedBox(height: AppConstants.paddingMedium),
-                          buildWeeklyChart(),
+                          buildWeeklyChart(brightness),
                         ],
                       ),
                     ),

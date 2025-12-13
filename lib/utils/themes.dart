@@ -8,7 +8,9 @@ class AppThemes {
       seedColor: AppColors.primaryOrange,
       brightness: Brightness.light,
     ),
-    scaffoldBackgroundColor: AppColors.backgroundColor,
+    scaffoldBackgroundColor: AppColors.backgroundColor(Brightness.light),
+    cardColor: AppColors.cardBackground(Brightness.light),
+    dividerColor: AppColors.dividerColor(Brightness.light),
     useMaterial3: true,
   );
 
@@ -17,7 +19,9 @@ class AppThemes {
       seedColor: AppColors.primaryOrange,
       brightness: Brightness.dark,
     ),
-    scaffoldBackgroundColor: AppColors.backgroundColor,
+    scaffoldBackgroundColor: AppColors.backgroundColor(Brightness.dark),
+    cardColor: AppColors.cardBackground(Brightness.dark),
+    dividerColor: AppColors.dividerColor(Brightness.dark),
     useMaterial3: true,
   );
 }

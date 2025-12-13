@@ -9,6 +9,7 @@ class AppStrings {
   static const String login = 'Staff Login';
   static const String signup = 'Register as Staff';
   static const String logout = 'Logout';
+  static const String toggleTheme = 'Toggle Theme';
   static const String email = 'Email';
   static const String password = 'Password';
   static const String confirmPassword = 'Confirm Password';

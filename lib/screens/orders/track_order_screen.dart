@@ -55,9 +55,10 @@ class TrackOrderScreen extends ConsumerWidget {
     final steps = ['Placed', 'Preparing', 'Out for Delivery', 'Delivered'];
     final idx = order.stage.index;
     final totalAmount = order.quantity * order.pizza.price;
+    final brightness = Theme.of(context).brightness;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor(brightness),
       appBar: AppBar(
         backgroundColor: AppColors.primaryOrange,
         elevation: 0,
@@ -87,7 +88,8 @@ class TrackOrderScreen extends ConsumerWidget {
                 Positioned.fill(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                    child: Container(color: AppColors.black.withOpacity(0.28)),
+                    child: Container(
+                        color: AppColors.black.withValues(alpha: 0.28)),
                   ),
                 ),
                 Positioned(
@@ -127,13 +129,13 @@ class TrackOrderScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(15),
                     margin: const EdgeInsets.symmetric(horizontal: 25),
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 225, 222, 222),
+                      color: AppColors.surfaceColor(brightness),
                       borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
+                      boxShadow: const [
                         BoxShadow(
                             color: Colors.black12,
                             blurRadius: 8,
-                            offset: const Offset(0, 3))
+                            offset: Offset(0, 3))
                       ],
                     ),
                     child: Container(
@@ -143,7 +145,7 @@ class TrackOrderScreen extends ConsumerWidget {
                         vertical: 20,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceColor,
+                        color: AppColors.surfaceColor(brightness),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -161,11 +163,14 @@ class TrackOrderScreen extends ConsumerWidget {
                                 color: AppColors.primaryOrangeDark),
                           ),
                           const SizedBox(height: 16),
-                          _info(AppStrings.quantity, "${order.quantity}"),
-                          _info(AppStrings.address, order.address),
-                          _info(AppStrings.status,
-                              AppStrings.formatOrderStatus(order.stage.name)),
-                          _info(AppStrings.orderid, order.id),
+                          _info(AppStrings.quantity, "${order.quantity}",
+                              brightness),
+                          _info(AppStrings.address, order.address, brightness),
+                          _info(
+                              AppStrings.status,
+                              AppStrings.formatOrderStatus(order.stage.name),
+                              brightness),
+                          _info(AppStrings.orderid, order.id, brightness),
                           const SizedBox(height: 8),
                           Text(
                             "${AppStrings.totalAmount}: \$${totalAmount.toStringAsFixed(2)}",
@@ -203,7 +208,7 @@ class TrackOrderScreen extends ConsumerWidget {
                                   radius: 10,
                                   backgroundColor: done
                                       ? AppColors.success
-                                      : AppColors.textHint,
+                                      : AppColors.textHint(brightness),
                                 ),
                                 if (i < steps.length - 1)
                                   if (i == idx)
@@ -217,7 +222,8 @@ class TrackOrderScreen extends ConsumerWidget {
                                         Container(
                                           width: 3,
                                           height: 25,
-                                          color: AppColors.dividerColor,
+                                          color: AppColors.dividerColor(
+                                              brightness),
                                         ),
                                       ],
                                     )
@@ -227,7 +233,7 @@ class TrackOrderScreen extends ConsumerWidget {
                                       height: 50,
                                       color: done
                                           ? AppColors.success
-                                          : AppColors.dividerColor,
+                                          : AppColors.dividerColor(brightness),
                                     ),
                               ],
                             );
@@ -247,8 +253,8 @@ class TrackOrderScreen extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: done
-                                        ? AppColors.textPrimary
-                                        : AppColors.textSecondary,
+                                        ? AppColors.textPrimary(brightness)
+                                        : AppColors.textSecondary(brightness),
                                     fontWeight: done
                                         ? FontWeight.bold
                                         : FontWeight.normal,
@@ -271,21 +277,21 @@ class TrackOrderScreen extends ConsumerWidget {
     );
   }
 
-  Widget _info(String title, String value) {
+  Widget _info(String title, String value, Brightness brightness) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppConstants.paddingSmall),
       child: RichText(
         text: TextSpan(
           text: "$title: ",
-          style: const TextStyle(
-              color: AppColors.textPrimary,
+          style: TextStyle(
+              color: AppColors.textPrimary(brightness),
               fontWeight: FontWeight.bold,
               fontSize: AppConstants.fontBase),
           children: [
             TextSpan(
               text: value,
-              style: const TextStyle(
-                  color: AppColors.textSecondary,
+              style: TextStyle(
+                  color: AppColors.textSecondary(brightness),
                   fontWeight: FontWeight.normal,
                   fontSize: AppConstants.fontBase),
             ),

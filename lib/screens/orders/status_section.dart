@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,6 +17,7 @@ Widget buildStatusSection({
   required Function(Order order, Offset position) handleDragUpdate,
   required Function() handleDragEnd,
 }) {
+  final brightness = Theme.of(context).brightness;
   final filteredOrders = allOrders
       .where((o) =>
           o.stage.name.toLowerCase() == status.toLowerCase() ||
@@ -71,20 +74,21 @@ Widget buildStatusSection({
                       Icon(
                         Icons.inbox,
                         size: 80,
-                        color: AppColors.textSecondary.withValues(alpha: 0.2),
+                        color: AppColors.textSecondary(brightness)
+                            .withOpacity(0.2),
                       ),
                       const SizedBox(height: AppConstants.paddingMedium),
                       Text(
                         'No $status orders',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: AppConstants.fontBase,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondary(brightness),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       if (isDraggedOver)
-                        Column(
-                          children: const [
+                        const Column(
+                          children: [
                             SizedBox(height: AppConstants.paddingMedium),
                             Text(
                               '⬇️ Drop order here',
@@ -108,14 +112,14 @@ Widget buildStatusSection({
 
                     return Draggable<Order>(
                       data: order,
-                      feedback: buildDraggingCard(order, orderPrice),
+                      feedback: buildDraggingCard(order, orderPrice, context),
                       onDragUpdate: (details) {
                         handleDragUpdate(order, details.globalPosition);
                       },
                       onDraggableCanceled: (_, __) {
                         handleDragEnd();
                       },
-                      childWhenDragging: buildOrderCardSkeleton(),
+                      childWhenDragging: buildOrderCardSkeleton(context),
                       child: buildOrderCard(
                         order,
                         orderPrice,

@@ -104,6 +104,7 @@ class _OrdersListWidgetState extends ConsumerState<OrdersListWidget>
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, ref, _) {
+        final brightness = Theme.of(context).brightness;
         final user = ref.watch(authProvider);
         final allOrders = ref.watch(ordersProvider);
 
@@ -126,13 +127,13 @@ class _OrdersListWidgetState extends ConsumerState<OrdersListWidget>
           children: [
             // Tab bar with count badges
             Container(
-              color: AppColors.backgroundColor,
+              color: AppColors.backgroundColor(brightness),
               child: TabBar(
                 controller: _tabController,
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 labelColor: AppColors.primaryOrange,
-                unselectedLabelColor: AppColors.textSecondary,
+                unselectedLabelColor: AppColors.textSecondary(brightness),
                 indicatorColor: AppColors.primaryOrange,
                 indicatorWeight: 3,
                 tabs: statusTabs.map((status) {

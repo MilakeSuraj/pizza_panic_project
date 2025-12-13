@@ -72,7 +72,7 @@ class _SuccessDialogState extends State<SuccessDialog>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // static check icon
-                    Icon(
+                    const Icon(
                       Icons.check_circle,
                       color: Colors.green,
                       size: 92,

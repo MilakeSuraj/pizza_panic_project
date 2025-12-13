@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/index.dart';
 
-Widget buildOrderCardSkeleton() {
+Widget buildOrderCardSkeleton(BuildContext context) {
   return Card(
     elevation: 0,
-    color: AppColors.surfaceColor,
+    color: AppColors.surfaceColor(Theme.of(context).brightness),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
     ),
@@ -17,16 +17,16 @@ Widget buildOrderCardSkeleton() {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
           border: Border.all(
-            color: AppColors.dividerColor,
+            color: AppColors.dividerColor(Theme.of(context).brightness),
             width: 2,
             style: BorderStyle.solid,
           ),
         ),
-        child: const Center(
+        child: Center(
           child: Text(
             '📦 Dragging...',
             style: TextStyle(
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondary(Theme.of(context).brightness),
               fontWeight: FontWeight.bold,
             ),
           ),

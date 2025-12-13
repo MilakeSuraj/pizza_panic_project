@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pizza_panic/constants/index.dart';
 import 'package:pizza_panic/models/order.dart';
 
-Widget buildDraggingCard(Order order, double orderPrice) {
+Widget buildDraggingCard(Order order, double orderPrice, BuildContext context) {
   return Material(
     elevation: 12,
     borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
@@ -10,7 +10,7 @@ Widget buildDraggingCard(Order order, double orderPrice) {
       width: 300,
       padding: const EdgeInsets.all(AppConstants.paddingSmall),
       decoration: BoxDecoration(
-        color: AppColors.surfaceColor,
+        color: AppColors.surfaceColor(Theme.of(context).brightness),
         borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
         border: Border.all(
           color: AppColors.primaryOrange,
@@ -56,9 +56,10 @@ Widget buildDraggingCard(Order order, double orderPrice) {
                     const SizedBox(height: 4),
                     Text(
                       '📍 ${order.address}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondary(
+                            Theme.of(context).brightness),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

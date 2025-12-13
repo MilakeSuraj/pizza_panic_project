@@ -34,7 +34,7 @@ class _AuthSectionState extends State<AuthSection> {
   void initState() {
     super.initState();
     mode = widget.initialMode;
-    bgImage = Image.asset("assets/images/bg.png", fit: BoxFit.cover);
+    bgImage = Image.asset("assets/images/bg.jpg", fit: BoxFit.cover);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       precacheImage(bgImage.image, context);
     });
